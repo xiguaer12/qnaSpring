@@ -1,0 +1,250 @@
+/* ================== 1. 全局基础与背景 ================== */
+:root {
+    --primary-color: #6a11cb;
+    --primary-gradient: linear-gradient(45deg, #6a11cb 0%, #2575fc 100%);
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --text-main: #1f2937;
+    --text-sub: #6b7280;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    /* 炫酷的渐变背景 */
+    background-image: linear-gradient(120deg, #e0c3fc 0%, #8ec5fc 100%);
+    background-attachment: fixed; /* 背景固定，滚动时不动 */
+    background-size: cover;
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+/* 链接样式 */
+a { text-decoration: none; color: #2575fc; font-weight: 600; transition: all 0.2s; }
+a:hover { color: #6a11cb; text-shadow: 0 0 5px rgba(106, 17, 203, 0.2); }
+
+/* ================== 2. 核心组件：毛玻璃卡片 ================== */
+.card, .login-card, .navbar, .table-wrapper {
+    background: var(--glass-bg);
+    /* 核心：背景模糊滤镜 */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px; /* 更大的圆角 */
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1); /* 唯美的弥散阴影 */
+}
+
+/* 容器布局 */
+.container {
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 0 20px;
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* 简单的淡入动画 */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================== 3. 导航栏 ================== */
+.navbar {
+    border-radius: 0 0 16px 16px; /* 只有下面是圆角 */
+    margin-bottom: 30px;
+    padding: 0 20px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.nav-content {
+    width: 100%; max-width: 960px;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; /* 文字渐变 */
+}
+
+/* ================== 4. 按钮与表单 ================== */
+/* 渐变按钮 */
+.btn-submit, .btn-primary {
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px; /* 胶囊按钮 */
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(37, 117, 252, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+    text-align: center;
+}
+.btn-submit:hover, .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 117, 252, 0.4);
+    color: white;
+    text-shadow: none;
+}
+
+/* 输入框 */
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; color: var(--text-sub); font-weight: 500; }
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid transparent;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    box-sizing: border-box;
+    font-size: 14px;
+    transition: all 0.3s;
+    color: #333;
+}
+.form-control:focus {
+    background: white;
+    border-color: #2575fc;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(37, 117, 252, 0.1);
+}
+
+/* ================== 5. 登录页专属 ================== */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.login-card {
+    width: 380px;
+    padding: 50px 40px;
+    position: relative;
+    overflow: hidden;
+}
+/* 登录页装饰圆球 (可选，增加氛围感) */
+.login-card::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 100px; height: 100px;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    opacity: 0.2;
+}
+
+.captcha-row { display: flex; align-items: center; gap: 10px; }
+.captcha-img {
+    height: 45px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.error-msg {
+    background: rgba(255, 0, 0, 0.1);
+    color: #d93025;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    border: 1px solid rgba(255, 0, 0, 0.1);
+}
+
+/* ================== 6. 列表与详情 ================== */
+/* 卡片内间距 */
+.card { padding: 30px; margin-bottom: 25px; }
+
+/* 表格美化 */
+.table-wrapper { padding: 0; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; }
+th {
+    background: rgba(37, 117, 252, 0.05);
+    padding: 18px;
+    color: var(--text-sub);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+td { padding: 18px; border-bottom: 1px solid rgba(0,0,0,0.05); color: #444; }
+tr:hover td { background: rgba(255,255,255,0.6); }
+.id-col { width: 60px; text-align: center; color: #999; font-family: monospace; }
+
+/* 详情页 */
+.post-header h1 {
+    font-size: 28px;
+    margin: 0 0 15px 0;
+    background: linear-gradient(to right, #333, #666);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.post-meta {
+    display: flex;
+    gap: 15px;
+    color: var(--text-sub);
+    font-size: 13px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+/* 楼主内容气泡 */
+.post-content {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #2d3748;
+    background: rgba(255,255,255,0.5);
+    padding: 20px;
+    border-radius: 12px;
+    white-space: pre-wrap;
+}
+/* 回复内容支持换行 */
+.reply-content {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #2d3748;
+    white-space: pre-wrap;
+}
+
+/* 回复区 */
+.reply-header {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 40px 0 20px;
+    display: flex;
+    align-items: center;
+}
+.reply-header::before {
+    content: '';
+    display: block;
+    width: 6px; height: 24px;
+    background: var(--primary-gradient);
+    margin-right: 10px;
+    border-radius: 3px;
+}
+
+.reply-item {
+    background: white; /* 回复纯白背景 */
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    border: 1px solid rgba(0,0,0,0.03);
+}
+.reply-meta {
+    display: flex; justify-content: space-between;
+    margin-bottom: 10px; font-size: 13px; color: #999;
+}
+.reply-author { color: #2575fc; font-weight: bold; }
+
+/* 提问页特殊处理 */
+textarea.form-control { resize: vertical; min-height: 150px; }
